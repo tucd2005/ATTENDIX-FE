@@ -1,4 +1,5 @@
 import axios, { AxiosError, AxiosResponse } from "axios";
+import { refreshToken } from "./authServices";
 
 interface ApiError{
     message: string;
@@ -52,19 +53,38 @@ apiClient.interceptors.response.use(
             originalRequest._retry = true;
             if(!isRefreshing) {
                 isRefreshing = true;
-                // try {
-                //     const data = await refreshToken();
-
-                // } catch (catch) {
-                    
-                // }
+                try {
+                    const data = await refreshToken();
+                    localStorage.setItem("accessToken", data.accessToken);
+                    onRefreshed(data.accessToken);
+                    isRefreshing = false;
+                } catch (error) {
+                    isRefreshing = false;
+                    localStorage.removeItem("accessToken");
+                    localStorage.removeItem("user");
+                    window.location.href = "/login";
+                    return Promise.reject(error);
+                }
             }
+
+            return new Promise((resolve) => {
+                subscribeTokenRefresh((token: string)=> {
+                    originalRequest.headers["Authorization"] = `Bearer ${token}`;
+                    resolve(apiClient(originalRequest));
+                });
+            });
         }
+        return Promise.reject(handleApiError(error))
     }
-)
+);
 
-
-
-
+apiClient.interceptors.request.use((config) => {
+    const accessToken = localStorage.getItem("accessToken");
+    if(accessToken) {
+        config.headers = config.headers || {};
+        config.headers["Authorization"] = `Bearer ${accessToken}`;
+    }
+    return config;
+});
 
 export default apiClient

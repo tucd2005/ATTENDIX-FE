@@ -1,25 +1,21 @@
-import { StrictMode } from 'react'
 import './index.css'
 import App from './App.tsx'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Provider } from 'react-redux';
+import React from 'react';
+import store from './common/store/store.ts'; 
+import { QueryClientProvider } from '@tanstack/react-query';
+import queryClient from './services/queryClient.ts';
 import ReactDOM from "react-dom/client";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
-const queryClient = new QueryClient ({
-  defaultOptions: {
-    queries: {
-      retry: 3, 
-      refetchOnWindowFocus: false
-    },
-    mutations: {
-      retry: 0
-    }
-  }
-});
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
-  </StrictMode>,
+  <React.StrictMode>
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <App />
+        <ReactQueryDevtools initialIsOpen={false}/>
+      </QueryClientProvider>
+    </Provider>
+  </React.StrictMode>
 )

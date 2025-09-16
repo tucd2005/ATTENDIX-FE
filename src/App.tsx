@@ -1,11 +1,12 @@
-import './App.css'
+import React from 'react'
+import { AppRoutes } from './routes'
 
-const App =() =>  {
-    return (
-        <>
-            <h1>hello</h1>
-        </>
-    )
+function App() {
+  return (
+    <>
+        <AppRoutes/>
+    </>
+  )
 }
 
 export default App
