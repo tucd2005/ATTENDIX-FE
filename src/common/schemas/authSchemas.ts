@@ -11,9 +11,7 @@ export const registerSchema = z
 				"Mật khẩu phải chứa ít nhất 1 chữ hoa, 1 chữ thường và 1 số"
 			),
 		confirmPassword: z.string(),
-		phoneNumber: z.string().optional(),
 		fullname: z.string().min(6, "Họ và tên tối thiểu 6 ký tự"),
-		username: z.string()
 	})
 	.refine((data) => data.password === data.confirmPassword, {
 		message: "Mật khẩu xác nhận không khớp",
@@ -24,9 +22,7 @@ export type RegisterFormData = {
 	email: string;
 	password: string;
 	confirmPassword: string;
-	phoneNumber?: string;
 	fullname: string;
-	username: string;
 };
 
 export const loginSchema = z.object({

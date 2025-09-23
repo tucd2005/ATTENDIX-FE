@@ -1,12 +1,10 @@
-import { RoleEnum } from ".";
+import { RoleEnum } from "./index";
 
 export interface RegisterPayload {
 	role: RoleEnum;
 	email: string;
 	password: string;
 	fullname: string;
-	username: string;
-	phone?: string;
 }
 
 export interface LoginPayload {

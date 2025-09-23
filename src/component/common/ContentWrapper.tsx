@@ -1,5 +1,6 @@
 import { Layout } from 'antd'
 import React from 'react'
+import { Outlet } from 'react-router-dom';
 const {Content} = Layout;
 
 interface ContentWrapperProps {
@@ -17,7 +18,7 @@ const ContentWrapper = ({bgColor = "#fff"}:ContentWrapperProps ) => {
             padding: 24
         }}
       >
-
+        <Outlet/>
       </Content>
     </div>
   )

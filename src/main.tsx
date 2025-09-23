@@ -4,7 +4,7 @@ import { Provider } from 'react-redux';
 import React from 'react';
 import store from './common/store/store.ts'; 
 import { QueryClientProvider } from '@tanstack/react-query';
-import queryClient from './services/queryClient.ts';
+import queryClient from './common/services/queryClient.ts';
 import ReactDOM from "react-dom/client";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 

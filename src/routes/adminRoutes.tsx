@@ -3,6 +3,8 @@ import { RouteObject } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import { RoleEnum } from '../common/types'
 import AdminLayout from '../component/layouts/AdminLayout'
+import UserManagementPage from '../pages/admin/manager-user/UserManagementPage'
+import MajorManagermentPage from '../pages/admin/manager-major/MajorManagementPage'
 
 const adminRoutes: RouteObject[] = [
     {
@@ -15,7 +17,11 @@ const adminRoutes: RouteObject[] = [
         children: [
             {
                 path: "users",
-                element: <UserManager/>
+                element: <UserManagementPage/>
+            },
+            {
+                path: "majors",
+                element: <MajorManagermentPage/>
             }
         ]
 

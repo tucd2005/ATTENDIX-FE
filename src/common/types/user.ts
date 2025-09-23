@@ -10,7 +10,7 @@ export default interface User{
     _id: string;
     username: string;
     email: string;
-    fullName: string;
+    // fullName: string;
     studentId: string;
     role: RoleEnum;
     phone?: string;

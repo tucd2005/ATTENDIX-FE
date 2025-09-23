@@ -59,9 +59,6 @@ const AuthLayout = () => {
                                     <p>Đăng ký ngay hôm nay để nhận 30 ngày học thử miễn phí các khóa học premium</p>
                             </div>
                         </div>
-
-
-
                         {/* bên trái  */}
                         <div className='basis-4/10 m-10 '>
                         <Outlet/>

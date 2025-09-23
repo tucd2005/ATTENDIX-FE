@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { Alert, Button, Card, Form, Input, message, Space, Typography } from 'antd'
-import { forgotPassword } from '../../../services';
+import { forgotPassword } from '../../../common/services';
 import { ForgotPasswordFormData, forgotPasswordSchema } from '../../../common/schemas/authSchemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';

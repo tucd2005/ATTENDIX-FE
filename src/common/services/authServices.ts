@@ -1,4 +1,4 @@
-import { LoginPayload, RegisterPayload, UserResponse } from "../common/types/auth-user.types"
+import { LoginPayload, RegisterPayload, UserResponse } from "../types/auth-user.types"
 import apiClient from "./apiClient"
 
 
@@ -8,7 +8,7 @@ export const registerUser = async (payload: RegisterPayload): Promise<UserRespon
 }
 
 export const loginUser = async(payload: LoginPayload):Promise<any> => {
-    const response = await apiClient.post<UserResponse>("/auth/register", payload);
+    const response = await apiClient.post<UserResponse>("/auth/login", payload);
     return response.data
 };
 

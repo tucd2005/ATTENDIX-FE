@@ -2,7 +2,7 @@ import { ArrowRightOutlined, BookOutlined, LockOutlined, MailOutlined, PhoneOutl
 import { useMutation } from '@tanstack/react-query';
 import { Alert, Button, Card, Form, Input, message, Space, Typography } from 'antd'
 import { Link, useNavigate } from 'react-router-dom';
-import { registerUser } from '../../../services';
+import { registerUser } from '../../../common/services';
 import { RegisterFormData, registerSchema } from '../../../common/schemas/authSchemas';
 import { RoleEnum } from '../../../common/types';
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -35,9 +35,7 @@ const RegisterPage = () => {
             email: "",
             password: "",
             confirmPassword: "",
-            phoneNumber: "",
             fullname: "",
-            username: ""
         },
     });
 
@@ -46,9 +44,7 @@ const RegisterPage = () => {
             role: RoleEnum.STUDENT,
             email: data.email,
             password: data.password,
-            fullname: data.fullname,
-            username: data.username,
-            phone: data.phoneNumber || undefined,
+            fullname: data.fullname
         });
     }
   return (
@@ -130,55 +126,6 @@ const RegisterPage = () => {
 
                 <Form.Item
                     label={
-                        <Text strong style={{color: "#434343"}}>
-                            ten dang nhap
-                        </Text>
-                    }
-                    validateStatus={errors.username ? "error" : ""}
-                    help={errors.username?.message}
-                >
-                    <Controller 
-                        name="username"
-                        control={control}
-                        render={({field}) => (
-                            <Input prefix={<BookOutlined style={{color: "#bfbfbf"}}/>}
-                                placeholder='Nhap ten dang nhap'
-                                {...field}
-                                style={{height: 40}}
-                            />
-                        )}
-                    />
-                </Form.Item>
-
-                <Form.Item
-                    label={
-                        <Space>
-                            <Text strong style={{color: "#434343"}}>
-                                So dien thoai (phone number)
-                            </Text>
-                            <Text style={{ color: "#8c8c8c"}}>(tuyf chonj (option))</Text>
-                        </Space>
-                    }
-                    validateStatus={errors.phoneNumber ? "error" : ""}
-                    help={errors.phoneNumber?.message}
-                >
-                    <Controller  
-                        name='phoneNumber'
-                        control={control}
-                        render={({field}) => (
-                            <Input prefix={<PhoneOutlined style={{color : "#bfbfbf"}}/>}
-                                placeholder='00 123 456 789'
-                                {...field}
-                                style={{height: 40}}
-                            />
-                        )}
-                    />
-
-                </Form.Item>
-
-
-                <Form.Item
-                    label={
                         <Space>
                             <Text strong style={{color: "#434343"}}>
                                 Mat khau
@@ -250,7 +197,7 @@ const RegisterPage = () => {
 					</Button>
 				</Form.Item>
 
-				<div style={{ textAlign: "center", marginBottom: 16 }}>
+				<div style={{ textAlign: "center" }}>
 					<Text style={{ color: "#595959" }}>
 						Đã có tài khoản?{" "}
 						<Link to="/login" style={{ color: "#1890ff", fontWeight: 500 }}>

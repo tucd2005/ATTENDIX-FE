@@ -1,7 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { Alert, Button, Card, Form, Input, message, Space, Typography } from 'antd'
-import React from 'react'
-import { loginUser } from '../../../services';
+import { loginUser } from '../../../common/services';
 import { Link, useNavigate } from 'react-router-dom';
 import { RoleEnum } from '../../../common/types';
 import { Controller, useForm } from 'react-hook-form';
@@ -18,17 +17,19 @@ const LoginPage = () => {
   const { mutate, isPending, error } = useMutation({
     mutationFn: loginUser,
     onSuccess: (data) => {
-      console.log(data);
+    //   console.log(data);
+	const {user, accessToken, refreshToken} = data.data
       message.success("dang nhap thanh cong")
-      localStorage.setItem("accessToken", data.accessToken)
-      localStorage.setItem("user", JSON.stringify(data.user));
-      if (data.refreshToken) {
-        localStorage.setItem("refreshToken", data.refreshToken);
-      }
+      localStorage.setItem("accessToken", accessToken)
+      localStorage.setItem("user", JSON.stringify(user));
+    //   if (refreshToken) {
+        localStorage.setItem("refreshToken", refreshToken);
+    //   }
 
-      switch (data.user.role) {
-        case RoleEnum.SUPER_ADMIN:
-          navigate("/super-admin/user");
+      switch (user.role) {
+		
+        case RoleEnum.SUPER_ADMIN:	
+          navigate("/super-admin/users");
           break;
         case RoleEnum.TEACHER:
           navigate("/teacher/attendances");
